@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>User Profile</h2>
+
+    <div class="user-info">
+        <b>Name:</b> <span id="name"></span>
+    </div>
+
+    <div class="user-info">
+        <b>Email:</b> <span id="email"></span>
+    </div>
+
+    <button class="primary-btn" onclick="downloadExcel()">
+        Download Excel
+    </button>
+    <br><br>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+</div>
+
+<script>
+/* ===== AUTH GUARD (YOUR RULE) ===== */
+const email = localStorage.getItem("loggedInEmail");
+const loginKey = sessionStorage.getItem("loginKey");
+
+// ❌ BLOCK direct URL access
+if (!email || loginKey !== "true") {
+    window.location.replace("login.html");
+} else {
+    // 🔥 allow ONCE, then remove key
+    sessionStorage.removeItem("loginKey");
+
+    // fetch logged-in user
+    fetch("http://localhost:8080/api/user/" + email)
+        .then(res => {
+            if (!res.ok) throw new Error();
+            return res.json();
+        })
+        .then(user => {
+            document.getElementById("name").innerText = user.name;
+            document.getElementById("email").innerText = user.email;
+        })
+        .catch(() => logout());
+}
+
+/* ===== DOWNLOAD EXCEL ===== */
+function downloadExcel() {
+    const email = localStorage.getItem("loggedInEmail");
+    window.location.href =
+        "http://localhost:8080/api/user/download/" + email;
+}
+
+/* ===== LOGOUT ===== */
+function logout() {
+    localStorage.clear();
+    sessionStorage.clear();
+    window.location.replace("login.html");
+}
+</script>
+
+</body>
+</html>

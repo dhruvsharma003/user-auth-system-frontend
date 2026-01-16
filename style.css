@@ -1,0 +1,108 @@
+/* ===== GENERAL ===== */
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.container {
+    background: #ffffff;
+    padding: 35px 40px;
+    border-radius: 8px;
+    width: 320px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+h2 {
+    margin-bottom: 25px;
+    color: #333;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+/* ===== INPUTS ===== */
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 0 0 14px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+input:focus {
+    outline: none;
+    border-color: #4CAF50;
+}
+
+/* ===== BUTTONS ===== */
+button {
+    width: 100%;
+    padding: 12px;
+    background: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 10px;
+    font-weight: 500;
+}
+
+button:hover {
+    background: #43a047;
+}
+
+.secondary-btn {
+    background: #2196F3;
+}
+
+.secondary-btn:hover {
+    background: #1e88e5;
+}
+
+/* ===== TEXT ===== */
+p {
+    text-align: center;
+    color: red;
+    font-size: 14px;
+    margin: 10px 0;
+}
+
+.link {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 14px;
+    color: #666;
+}
+
+.link a {
+    text-decoration: none;
+    color: #2196F3;
+    font-weight: 500;
+}
+
+.link a:hover {
+    text-decoration: underline;
+}
+
+/* ===== USER PAGE ===== */
+.user-info {
+    margin-bottom: 15px;
+    font-size: 15px;
+    color: #444;
+}
+
+.logout-btn {
+    background: #f44336;
+}
+
+.logout-btn:hover {
+    background: #e53935;
+}

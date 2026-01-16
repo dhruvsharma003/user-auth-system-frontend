@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Register</h2>
+
+    <input type="text" id="name" placeholder="Name">
+    <input type="email" id="email" placeholder="Email">
+    <input type="password" id="password" placeholder="Password">
+
+    <button class="primary-btn" onclick="register()">Register</button>
+
+    <p id="msg"></p>
+</div>
+
+<script>
+function register() {
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value.trim();
+
+    if (!name || !email || !password) {
+        document.getElementById("msg").innerText =
+            "All fields are required";
+        return;
+    }
+
+    fetch("http://localhost:8080/api/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, password })
+    })
+    .then(res => {
+        if (!res.ok) return res.text().then(t => { throw new Error(t); });
+        return res.json();
+    })
+    .then(() => {
+        alert("Registration successful");
+        window.location.href = "login.html";
+    })
+    .catch(err => {
+        document.getElementById("msg").innerText = err.message;
+    });
+}
+</script>
+
+</body>
+</html>
